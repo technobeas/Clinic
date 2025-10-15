@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clinic Management System - Tab UI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f0f2f5;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      }
+      header {
+        background: #007bff;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px 8px 0 0;
+      }
+      header h1 {
+        margin: 0;
+      }
+      nav {
+        display: flex;
+        background: #f7f7f7;
+        border-bottom: 1px solid #ddd;
+      }
+      nav button {
+        flex: 1;
+        background: none;
+        border: none;
+        padding: 15px;
+        cursor: pointer;
+        font-weight: bold;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+      nav button.active {
+        border-bottom: 3px solid #007bff;
+        color: #007bff;
+      }
+      section {
+        padding: 20px;
+        display: none;
+      }
+      section.active {
+        display: block;
+      }
+      form {
+        max-width: 500px;
+        margin-bottom: 20px;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        margin: 8px 0;
+        padding: 10px;
+        font-size: 16px;
+        box-sizing: border-box;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+      button {
+        background: #007bff;
+        color: black;
+        border: none;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background: #0056b3;
+        color: white;
+      }
+      ul.list {
+        list-style: none;
+        padding: 0;
+      }
+      ul.list li {
+        background: #e9ecef;
+        margin: 6px 0;
+        padding: 10px;
+        border-left: 5px solid #007bff;
+        border-radius: 4px;
+      }
+      .report p {
+        font-size: 18px;
+        margin: 10px 0;
+      }
+      #medicalRecordReport {
+        white-space: pre-wrap;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 20px;
+        max-width: 700px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🏥 Clinic Management System (MVP)</h1>
+      </header>
+      <nav id="tabs">
+        <button class="active" data-tab="dashboard">Dashboard</button>
+        <button data-tab="patients">Patients</button>
+        <button data-tab="appointments">Appointments</button>
+        <button data-tab="treatment">Treatment</button>
+        <button data-tab="billing">Billing</button>
+        <button data-tab="inventory">Inventory</button>
+        <button data-tab="allAppointments">All Appointments</button>
+        <button data-tab="medicalRecords">Medical Records</button>
+      </nav>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="active">
+        <h2>📊 Dashboard</h2>
+        <div class="report" id="dashboardReport">
+          <!-- Dynamic report here -->
+        </div>
+      </section>
+
+      <!-- Patients -->
+      <section id="patients">
+        <h2>🧍 Patient Entry</h2>
+        <form id="patientForm">
+          <input type="text" id="pName" placeholder="Full Name" required />
+          <input type="number" id="pAge" placeholder="Age" required />
+          <input type="text" id="pGender" placeholder="Gender" required />
+          <textarea
+            id="pHistory"
+            placeholder="Medical History"
+            required
+          ></textarea>
+          <button type="submit">Register Patient</button>
+        </form>
+        <h3>Registered Patients</h3>
+        <ul class="list" id="patientList"></ul>
+      </section>
+
+      <!-- Appointments -->
+      <section id="appointments">
+        <h2>📅 Appointment Booking</h2>
+        <form id="appointmentForm">
+          <select id="aPatient" required>
+            <option value="">Select Patient</option>
+          </select>
+          <select id="aDoctor" required>
+            <option value="">Select Doctor</option>
+            <option value="Dr. Tanmay - General">Dr. Tanmay (General)</option>
+            <option value="Dr. Khan - Cardiologist">
+              Dr. Khan (Cardiologist)
+            </option>
+            <option value="Dr. Meera - Dermatologist">
+              Dr. Meera (Dermatologist)
+            </option>
+          </select>
+          <input type="date" id="aDate" required />
+          <button type="submit">Book Appointment</button>
+        </form>
+        <h3>Appointments</h3>
+        <ul class="list" id="appointmentList"></ul>
+      </section>
+
+      <!-- Treatment -->
+      <section id="treatment">
+        <h2>🩺 Consultation & Treatment</h2>
+        <form id="treatmentForm">
+          <select id="tPatient" required>
+            <option value="">Select Patient</option>
+          </select>
+          <textarea id="tDiagnosis" placeholder="Diagnosis" required></textarea>
+          <textarea
+            id="tPrescriptions"
+            placeholder="Prescribed Medicines (comma separated)"
+            required
+          ></textarea>
+          <button type="submit">Save Treatment</button>
+        </form>
+        <h3>Treatments Recorded</h3>
+        <ul class="list" id="treatmentList"></ul>
+      </section>
+
+      <!-- Billing -->
+      <section id="billing">
+        <h2>💵 Billing</h2>
+        <form id="billingForm">
+          <select id="bPatient" required>
+            <option value="">Select Patient</option>
+          </select>
+          <input
+            type="number"
+            id="bAmount"
+            placeholder="Amount (₹)"
+            min="0"
+            step="0.01"
+            required
+          />
+          <button type="submit">Generate Bill</button>
+        </form>
+        <h3>Bills Generated</h3>
+        <ul class="list" id="billsList"></ul>
+      </section>
+
+      <!-- Inventory -->
+      <section id="inventory">
+        <h2>💊 Medicine Inventory</h2>
+        <ul class="list" id="inventoryList"></ul>
+      </section>
+
+      <!-- All Appointments -->
+      <section id="allAppointments">
+        <h2>📋 All Appointments</h2>
+        <ul class="list" id="allAppointmentList"></ul>
+      </section>
+
+      <!-- Medical Records -->
+      <section id="medicalRecords">
+        <h2>📋 Medical Records</h2>
+        <form id="medicalRecordForm">
+          <select id="mrPatient" required>
+            <option value="">Select Patient</option>
+          </select>
+          <button type="submit">Generate Report</button>
+        </form>
+        <div id="medicalRecordReport"></div>
+      </section>
+    </div>
+
+    <script>
+      // Load data from localStorage
+      function loadFromStorage() {
+        const storedPatients = localStorage.getItem("clinicPatients");
+        const storedAppointments = localStorage.getItem("clinicAppointments");
+        const storedTreatments = localStorage.getItem("clinicTreatments");
+        const storedBills = localStorage.getItem("clinicBills");
+        const storedInventory = localStorage.getItem("clinicInventory");
+
+        if (storedPatients) {
+          try {
+            const p = JSON.parse(storedPatients);
+            if (Array.isArray(p)) {
+              patients.splice(0, patients.length, ...p);
+            }
+          } catch (e) {
+            console.error("Error parsing patients from storage", e);
+          }
+        }
+
+        if (storedAppointments) {
+          try {
+            const a = JSON.parse(storedAppointments);
+            if (Array.isArray(a)) {
+              appointments.splice(0, appointments.length, ...a);
+            }
+          } catch (e) {
+            console.error("Error parsing appointments from storage", e);
+          }
+        }
+
+        if (storedTreatments) {
+          try {
+            const t = JSON.parse(storedTreatments);
+            if (Array.isArray(t)) {
+              treatments.splice(0, treatments.length, ...t);
+            }
+          } catch (e) {
+            console.error("Error parsing treatments from storage", e);
+          }
+        }
+
+        if (storedBills) {
+          try {
+            const b = JSON.parse(storedBills);
+            if (Array.isArray(b)) {
+              bills.splice(0, bills.length, ...b);
+            }
+          } catch (e) {
+            console.error("Error parsing bills from storage", e);
+          }
+        }
+
+        if (storedInventory) {
+          try {
+            const inv = JSON.parse(storedInventory);
+            if (typeof inv === "object" && inv !== null) {
+              for (const med in inv) {
+                inventory[med] = inv[med];
+              }
+            }
+          } catch (e) {
+            console.error("Error parsing inventory from storage", e);
+          }
+        }
+      }
+
+      // Save data to localStorage
+      function saveToStorage() {
+        localStorage.setItem("clinicPatients", JSON.stringify(patients));
+        localStorage.setItem(
+          "clinicAppointments",
+          JSON.stringify(appointments)
+        );
+        localStorage.setItem("clinicTreatments", JSON.stringify(treatments));
+        localStorage.setItem("clinicBills", JSON.stringify(bills));
+        localStorage.setItem("clinicInventory", JSON.stringify(inventory));
+      }
+
+      // Data
+      const patients = [];
+      const appointments = [];
+      const treatments = [];
+      const bills = [];
+      const inventory = {
+        Paracetamol: 50,
+        Amoxicillin: 40,
+        Ibuprofen: 30,
+        "Cough Syrup": 20,
+      };
+
+      // Tab switching
+      const tabs = document.querySelectorAll("nav button");
+      const sections = document.querySelectorAll("section");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = tab.dataset.tab;
+          sections.forEach((sec) => {
+            sec.id === target
+              ? sec.classList.add("active")
+              : sec.classList.remove("active");
+          });
+          if (target === "dashboard") updateDashboard();
+          if (target === "allAppointments") renderAllAppointments();
+        });
+      });
+
+      // Utility: Populate select options with patients
+      function updatePatientSelects() {
+        const selects = ["aPatient", "tPatient", "bPatient", "mrPatient"];
+        selects.forEach((id) => {
+          const select = document.getElementById(id);
+          select.innerHTML = '<option value="">Select Patient</option>';
+          patients.forEach((p, i) => {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = p.name;
+            select.appendChild(option);
+          });
+        });
+      }
+
+      // Patient registration
+      const patientForm = document.getElementById("patientForm");
+      const patientList = document.getElementById("patientList");
+      patientForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("pName").value.trim();
+        const age = document.getElementById("pAge").value.trim();
+        const gender = document.getElementById("pGender").value.trim();
+        const history = document.getElementById("pHistory").value.trim();
+        if (!name || !age || !gender)
+          return alert("Please fill all required fields");
+        patients.push({ name, age, gender, history });
+        saveToStorage();
+        patientForm.reset();
+        renderPatients();
+        updatePatientSelects();
+        updateDashboard();
+        alert("Patient Registered");
+      });
+      function renderPatients() {
+        patientList.innerHTML = "";
+        patients.forEach((p, i) => {
+          patientList.innerHTML += `<li><strong>${p.name}</strong> (Age: ${p.age}, Gender: ${p.gender})<br>History: ${p.history}</li>`;
+        });
+      }
+
+      // Appointment booking
+      const appointmentForm = document.getElementById("appointmentForm");
+      const appointmentList = document.getElementById("appointmentList");
+      appointmentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pIndex = document.getElementById("aPatient").value;
+        const doctor = document.getElementById("aDoctor").value;
+        const date = document.getElementById("aDate").value;
+        if (pIndex === "" || doctor === "" || date === "")
+          return alert("Please fill all fields");
+        appointments.push({
+          patient: patients[pIndex].name,
+          doctor,
+          date,
+        });
+        saveToStorage();
+        appointmentForm.reset();
+        renderAppointments();
+        updateDashboard();
+        alert("Appointment Booked");
+      });
+      function renderAppointments() {
+        appointmentList.innerHTML = "";
+        appointments.forEach((app) => {
+          appointmentList.innerHTML += `<li><strong>${app.patient}</strong> with <em>${app.doctor}</em> on ${app.date}</li>`;
+        });
+      }
+
+      // Treatment form
+      const treatmentForm = document.getElementById("treatmentForm");
+      const treatmentList = document.getElementById("treatmentList");
+      treatmentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pIndex = document.getElementById("tPatient").value;
+        const diagnosis = document.getElementById("tDiagnosis").value.trim();
+        const medsRaw = document.getElementById("tPrescriptions").value.trim();
+        if (pIndex === "" || !diagnosis || !medsRaw)
+          return alert("Please fill all fields");
+        const meds = medsRaw
+          .split(",")
+          .map((m) => m.trim())
+          .filter((m) => m);
+        treatments.push({
+          patient: patients[pIndex].name,
+          diagnosis,
+          medicines: meds,
+        });
+        saveToStorage();
+
+        // Update inventory
+        meds.forEach((med) => {
+          if (inventory[med] !== undefined) {
+            inventory[med] = Math.max(0, inventory[med] - 1);
+          }
+        });
+        saveToStorage();
+        treatmentForm.reset();
+        renderTreatments();
+        renderInventory();
+        updateDashboard();
+        alert("Treatment Recorded");
+      });
+      function renderTreatments() {
+        treatmentList.innerHTML = "";
+        treatments.forEach((t) => {
+          treatmentList.innerHTML += `<li><strong>${
+            t.patient
+          }</strong>: Diagnosis - ${t.diagnosis}. Medicines: ${t.medicines.join(
+            ", "
+          )}</li>`;
+        });
+      }
+
+      // Billing form
+      const billingForm = document.getElementById("billingForm");
+      const billsList = document.getElementById("billsList");
+      billingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pIndex = document.getElementById("bPatient").value;
+        const amount = parseFloat(document.getElementById("bAmount").value);
+        if (pIndex === "" || isNaN(amount) || amount < 0)
+          return alert("Please fill all fields with valid amount");
+        bills.push({
+          patient: patients[pIndex].name,
+          amount,
+        });
+        saveToStorage();
+        billingForm.reset();
+        renderBills();
+        updateDashboard();
+        alert("Bill Generated");
+      });
+      function renderBills() {
+        billsList.innerHTML = "";
+        bills.forEach((b) => {
+          billsList.innerHTML += `<li><strong>${
+            b.patient
+          }</strong>: ₹${b.amount.toFixed(2)}</li>`;
+        });
+      }
+
+      // Inventory display
+      const inventoryList = document.getElementById("inventoryList");
+      function renderInventory() {
+        inventoryList.innerHTML = "";
+        for (const med in inventory) {
+          inventoryList.innerHTML += `<li><strong>${med}</strong> - ${inventory[med]} units left</li>`;
+        }
+      }
+
+      const allAppointmentList = document.getElementById("allAppointmentList");
+
+      function renderAllAppointments() {
+        allAppointmentList.innerHTML = "";
+        if (appointments.length === 0) {
+          allAppointmentList.innerHTML = "<li>No appointments found.</li>";
+          return;
+        }
+        appointments.forEach((app, i) => {
+          allAppointmentList.innerHTML += `
+      <li>
+        <strong>Patient:</strong> ${app.patient}<br>
+        <strong>Doctor:</strong> ${app.doctor}<br>
+        <strong>Date:</strong> ${app.date}
+      </li>
+    `;
+        });
+      }
+
+      // Dashboard summary
+      const dashboardReport = document.getElementById("dashboardReport");
+      function updateDashboard() {
+        const totalPatients = patients.length;
+        const totalAppointments = appointments.length;
+        const totalTreatments = treatments.length;
+        const totalRevenue = bills.reduce((acc, b) => acc + b.amount, 0);
+        dashboardReport.innerHTML = `
+        <p>👥 Total Patients: <strong>${totalPatients}</strong></p>
+        <p>📅 Total Appointments: <strong>${totalAppointments}</strong></p>
+        <p>🩺 Total Treatments: <strong>${totalTreatments}</strong></p>
+        <p>💰 Total Revenue: <strong>₹${totalRevenue.toFixed(2)}</strong></p>
+      `;
+      }
+
+      // Medical Records form handling
+      const medicalRecordForm = document.getElementById("medicalRecordForm");
+      const medicalRecordReport = document.getElementById(
+        "medicalRecordReport"
+      );
+
+      medicalRecordForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pIndex = document.getElementById("mrPatient").value;
+        if (pIndex === "") {
+          alert("Please select a patient");
+          return;
+        }
+        const patient = patients[pIndex];
+
+        // Filter treatments and appointments for this patient
+        const patientTreatments = treatments.filter(
+          (t) => t.patient === patient.name
+        );
+        const patientAppointments = appointments.filter(
+          (a) => a.patient === patient.name
+        );
+
+        // Build report text
+        let reportText = `Medical Record Report for ${patient.name}\n`;
+        reportText += `Age: ${patient.age}\nGender: ${patient.gender}\nMedical History: ${patient.history}\n\n`;
+
+        reportText += `Appointments:\n`;
+        if (patientAppointments.length === 0) {
+          reportText += "No appointments recorded.\n";
+        } else {
+          patientAppointments.forEach((a, i) => {
+            reportText += `${i + 1}. Doctor: ${a.doctor}, Date: ${a.date}\n`;
+          });
+        }
+
+        reportText += `\nTreatments:\n`;
+        if (patientTreatments.length === 0) {
+          reportText += "No treatments recorded.\n";
+        } else {
+          patientTreatments.forEach((t, i) => {
+            reportText += `${i + 1}. Diagnosis: ${
+              t.diagnosis
+            }\n    Medicines: ${t.medicines.join(", ")}\n`;
+          });
+        }
+
+        medicalRecordReport.textContent = reportText;
+      });
+
+      // Initial renders
+      renderInventory();
+      updatePatientSelects();
+      updateDashboard();
+      loadFromStorage();
+    </script>
+  </body>
+</html>

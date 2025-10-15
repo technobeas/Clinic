@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Appointment Booking</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .booking-container {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 100%;
+      }
+      h2 {
+        margin-bottom: 20px;
+        color: #007bff;
+        text-align: center;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #007bff;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      .success-message {
+        color: green;
+        font-weight: bold;
+        margin-top: 10px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="booking-container">
+      <h2>Patient Registration & Appointment</h2>
+      <form id="patientBookingForm">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="number" id="age" placeholder="Age" required />
+        <input type="text" id="gender" placeholder="Gender" required />
+        <textarea
+          id="history"
+          placeholder="Medical History (optional)"
+        ></textarea>
+        <select id="doctor" required>
+          <option value="">Select Doctor</option>
+          <option value="Dr. Tanmay - General">Dr. Tanmay (General)</option>
+          <option value="Dr. Khan - Cardiologist">
+            Dr. Khan (Cardiologist)
+          </option>
+          <option value="Dr. Meera - Dermatologist">
+            Dr. Meera (Dermatologist)
+          </option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Register & Book Appointment</button>
+      </form>
+      <div class="success-message" id="successMessage"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("patientBookingForm");
+      const successMessage = document.getElementById("successMessage");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const age = document.getElementById("age").value.trim();
+        const gender = document.getElementById("gender").value.trim();
+        const history = document.getElementById("history").value.trim();
+        const doctor = document.getElementById("doctor").value;
+        const date = document.getElementById("date").value;
+
+        if (!name || !age || !gender || !doctor || !date) {
+          alert("Please fill all required fields");
+          return;
+        }
+
+        // Load existing patients and appointments from localStorage
+        let patients = [];
+        let appointments = [];
+        try {
+          const storedPatients = localStorage.getItem("clinicPatients");
+          if (storedPatients) patients = JSON.parse(storedPatients);
+          const storedAppointments = localStorage.getItem("clinicAppointments");
+          if (storedAppointments) appointments = JSON.parse(storedAppointments);
+        } catch (err) {
+          console.error("Error reading storage", err);
+        }
+
+        // Check if patient exists (match by name+age+gender)
+        let patientIndex = patients.findIndex(
+          (p) =>
+            p.name.toLowerCase() === name.toLowerCase() &&
+            p.age == age &&
+            p.gender.toLowerCase() === gender.toLowerCase()
+        );
+
+        if (patientIndex === -1) {
+          patients.push({ name, age, gender, history });
+          patientIndex = patients.length - 1;
+        }
+
+        // Add appointment
+        appointments.push({
+          patient: patients[patientIndex].name,
+          doctor,
+          date,
+        });
+
+        // Save back to localStorage
+        localStorage.setItem("clinicPatients", JSON.stringify(patients));
+        localStorage.setItem(
+          "clinicAppointments",
+          JSON.stringify(appointments)
+        );
+
+        successMessage.textContent = `Thank you, ${name}! Your appointment with ${doctor} on ${date} has been booked.`;
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
